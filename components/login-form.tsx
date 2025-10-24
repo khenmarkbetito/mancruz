@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Loader2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { signIn } from "@/lib/actions"
@@ -15,13 +14,17 @@ function SubmitButton({ isLoading }: { isLoading: boolean }) {
     <Button
       type="submit"
       disabled={isLoading}
-      className="w-full bg-blue-900 hover:bg-blue-800 text-white py-6 text-lg font-medium rounded-lg h-[60px]"
+      className="w-full bg-blue-900 hover:bg-blue-800 text-white py-6 text-lg font-medium rounded-lg h-[60px] relative overflow-hidden"
     >
       {isLoading ? (
-        <>
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Signing in...
-        </>
+        <div className="flex items-center justify-center gap-2">
+          <div className="flex gap-1">
+            <div className="w-2 h-2 bg-white rounded-full animate-wave"></div>
+            <div className="w-2 h-2 bg-white rounded-full animate-wave" style={{ animationDelay: "0.2s" }}></div>
+            <div className="w-2 h-2 bg-white rounded-full animate-wave" style={{ animationDelay: "0.4s" }}></div>
+          </div>
+          <span className="ml-2">Signing in...</span>
+        </div>
       ) : (
         "Sign In"
       )}

@@ -1,5 +1,7 @@
 "use client"
 
+import type React from "react"
+
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -176,11 +178,11 @@ export default function AdminDashboard() {
     }
   }
 
-  const handleComplaintSubmit = (e: HTMLFormElement) => {
+  const handleComplaintSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!selectedComplaint) return
 
-    const formData = new FormData(e)
+    const formData = new FormData(e.currentTarget)
     const updates = {
       status: formData.get("status"),
       assigned_to: formData.get("assigned_to"),
@@ -191,11 +193,11 @@ export default function AdminDashboard() {
     updateComplaintStatus(selectedComplaint.id, updates)
   }
 
-  const handleIncidentSubmit = (e: HTMLFormElement) => {
+  const handleIncidentSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!selectedIncident) return
 
-    const formData = new FormData(e)
+    const formData = new FormData(e.currentTarget)
     const updates = {
       status: formData.get("status"),
       assigned_to: formData.get("assigned_to"),
@@ -231,7 +233,7 @@ export default function AdminDashboard() {
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-                          <img
+              <img
   src="/android-chrome-512x512.png"
   alt="Barangay Mancruz Official Seal"
   className="h-14 w-14 md:h-16 md:w-16 object-contain drop-shadow-[0_0_2px_rgba(0,0,0,0.3)]"
@@ -530,22 +532,10 @@ export default function AdminDashboard() {
                       )}
 
                       <form onSubmit={handleComplaintSubmit} className="space-y-4">
-                        {selectedComplaint.status === "resolved" && (
-                          <div className="bg-red-50 border border-red-200 p-3 rounded mb-3">
-                            <p className="text-sm font-semibold text-red-800">
-                              ⚠️ This complaint has been resolved and cannot be edited.
-                            </p>
-                          </div>
-                        )}
-
                         <div>
                           <Label htmlFor="status">Update Status</Label>
-                          <Select
-                            name="status"
-                            defaultValue={selectedComplaint.status}
-                            disabled={selectedComplaint.status === "resolved"}
-                          >
-                            <SelectTrigger disabled={selectedComplaint.status === "resolved"}>
+                          <Select name="status" defaultValue={selectedComplaint.status}>
+                            <SelectTrigger>
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -564,7 +554,6 @@ export default function AdminDashboard() {
                             name="assigned_to"
                             placeholder="Officer name"
                             defaultValue={selectedComplaint.assigned_to || ""}
-                            disabled={selectedComplaint.status === "resolved"}
                           />
                         </div>
 
@@ -575,15 +564,10 @@ export default function AdminDashboard() {
                             placeholder="Add notes about resolution..."
                             rows={3}
                             defaultValue={selectedComplaint.resolution_notes || ""}
-                            disabled={selectedComplaint.status === "resolved"}
                           />
                         </div>
 
-                        <Button
-                          type="submit"
-                          className="w-full"
-                          disabled={isUpdating || selectedComplaint.status === "resolved"}
-                        >
+                        <Button type="submit" className="w-full" disabled={isUpdating}>
                           {isUpdating ? "Updating..." : "Update Complaint"}
                         </Button>
                       </form>
@@ -795,22 +779,10 @@ export default function AdminDashboard() {
                       )}
 
                       <form onSubmit={handleIncidentSubmit} className="space-y-4">
-                        {selectedIncident.status === "resolved" && (
-                          <div className="bg-red-50 border border-red-200 p-3 rounded mb-3">
-                            <p className="text-sm font-semibold text-red-800">
-                              ⚠️ This incident has been resolved and cannot be edited.
-                            </p>
-                          </div>
-                        )}
-
                         <div>
                           <Label htmlFor="status">Update Status</Label>
-                          <Select
-                            name="status"
-                            defaultValue={selectedIncident.status}
-                            disabled={selectedIncident.status === "resolved"}
-                          >
-                            <SelectTrigger disabled={selectedIncident.status === "resolved"}>
+                          <Select name="status" defaultValue={selectedIncident.status}>
+                            <SelectTrigger>
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -828,7 +800,6 @@ export default function AdminDashboard() {
                             name="assigned_to"
                             placeholder="Officer name"
                             defaultValue={selectedIncident.assigned_to || ""}
-                            disabled={selectedIncident.status === "resolved"}
                           />
                         </div>
 
@@ -839,15 +810,10 @@ export default function AdminDashboard() {
                             placeholder="Describe actions taken..."
                             rows={3}
                             defaultValue={selectedIncident.action_taken || ""}
-                            disabled={selectedIncident.status === "resolved"}
                           />
                         </div>
 
-                        <Button
-                          type="submit"
-                          className="w-full"
-                          disabled={isUpdating || selectedIncident.status === "resolved"}
-                        >
+                        <Button type="submit" className="w-full" disabled={isUpdating}>
                           {isUpdating ? "Updating..." : "Update Incident"}
                         </Button>
                       </form>

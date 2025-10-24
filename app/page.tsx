@@ -728,13 +728,13 @@ export default function BarangayComplaintSystem() {
                   </a>
                 </p>
                 <p>
-                  <strong>Police:</strong>{" "}
+                  <strong>Daet MPS:</strong>{" "}
                   <a href="tel:0998-598-5954" className="text-blue-600 hover:underline">
                     0998-598-5954
                   </a>
                 </p>
                 <p>
-                  <strong>Fire:</strong>{" "}
+                  <strong>Daet BFP:</strong>{" "}
                   <a href="tel:0939-933-7795" className="text-blue-600 hover:underline">
                     0939-933-7795
                   </a>
